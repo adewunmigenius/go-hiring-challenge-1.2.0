@@ -5,6 +5,7 @@ import (
 	"strconv"
 
 	"github.com/mytheresa/go-hiring-challenge/app/api"
+	"github.com/mytheresa/go-hiring-challenge/app/category"
 	"github.com/mytheresa/go-hiring-challenge/models"
 	"gorm.io/gorm"
 )
@@ -15,21 +16,16 @@ type CatalogResponse struct {
 }
 
 type ProductResponse struct {
-	Code     string           `json:"code"`
-	Price    float64          `json:"price"`
-	Category CategoryResponse `json:"category"`
-}
-
-type CategoryResponse struct {
-	Code string `json:"code"`
-	Name string `json:"name"`
+	Code     string                    `json:"code"`
+	Price    float64                   `json:"price"`
+	Category category.CategoryResponse `json:"category"`
 }
 
 type ProductDetailsResponse struct {
-	Code     string            `json:"code"`
-	Price    float64           `json:"price"`
-	Category CategoryResponse  `json:"category"`
-	Variants []VariantResponse `json:"variants"`
+	Code     string                    `json:"code"`
+	Price    float64                   `json:"price"`
+	Category category.CategoryResponse `json:"category"`
+	Variants []VariantResponse         `json:"variants"`
 }
 
 type VariantResponse struct {
@@ -90,7 +86,7 @@ func (h *CatalogHandler) HandleGet(w http.ResponseWriter, r *http.Request) {
 		products[i] = ProductResponse{
 			Code:  p.Code,
 			Price: p.Price.InexactFloat64(),
-			Category: CategoryResponse{
+			Category: category.CategoryResponse{
 				Code: p.Category.Code,
 				Name: p.Category.Name,
 			},
@@ -140,7 +136,7 @@ func (h *CatalogHandler) HandleGetProductDetails(w http.ResponseWriter, r *http.
 	response := ProductDetailsResponse{
 		Code:  product.Code,
 		Price: product.Price.InexactFloat64(),
-		Category: CategoryResponse{
+		Category: category.CategoryResponse{
 			Code: product.Category.Code,
 			Name: product.Category.Name,
 		},

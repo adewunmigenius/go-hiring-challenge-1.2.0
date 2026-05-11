@@ -1,4 +1,4 @@
-package catalog
+package category
 
 import (
 	"encoding/json"
@@ -7,6 +7,11 @@ import (
 	"github.com/mytheresa/go-hiring-challenge/app/api"
 	"github.com/mytheresa/go-hiring-challenge/models"
 )
+
+type CategoryResponse struct {
+	Code string `json:"code"`
+	Name string `json:"name"`
+}
 
 type CategoriesHandler struct {
 	repo *models.CategoriesRepository

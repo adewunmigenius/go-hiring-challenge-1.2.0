@@ -1,4 +1,4 @@
-package catalog
+package category
 
 import (
 	"bytes"
@@ -10,7 +10,25 @@ import (
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/mytheresa/go-hiring-challenge/models"
 	"github.com/stretchr/testify/assert"
+	"gorm.io/driver/postgres"
+	"gorm.io/gorm"
 )
+
+func setupTestDB(t *testing.T) (*gorm.DB, sqlmock.Sqlmock) {
+	sqlDB, mock, err := sqlmock.New()
+	assert.NoError(t, err)
+
+	gormDB, err := gorm.Open(postgres.New(postgres.Config{
+		Conn: sqlDB,
+	}), &gorm.Config{})
+	assert.NoError(t, err)
+
+	t.Cleanup(func() {
+		sqlDB.Close()
+	})
+
+	return gormDB, mock
+}
 
 func TestCategoriesHandler_HandleGet(t *testing.T) {
 	db, mock := setupTestDB(t)
