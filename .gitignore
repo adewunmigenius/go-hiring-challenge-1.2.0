@@ -1,3 +1,4 @@
 /vendor
 coverage.out
 .server
+**/.DS_Store
